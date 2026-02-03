@@ -23,7 +23,7 @@ export default function Portfolio() {
   return (
     <section
       id="portfolio"
-      className="py-24 bg-gradient-to-r from-gray-50 via-white to-gray-50 px-4 scroll-mt-24"
+      className="py-24 bg-white px-4 scroll-mt-24"
     >
       <div className="container mx-auto max-w-6xl text-center">
         {/* Section Title */}
@@ -40,8 +40,7 @@ export default function Portfolio() {
         {/* Portfolio Grid */}
         <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {images.map((img, idx) => {
-            // Each image has its own parallax offset based on its index
-            const imageY = useTransform(scrollY, [0, 500], [0, -20 - idx * 5]); // subtle staggered movement
+            const imageY = useTransform(scrollY, [0, 500], [0, -20 - idx * 5]);
 
             return (
               <motion.div
@@ -59,8 +58,8 @@ export default function Portfolio() {
                   alt={`Portfolio ${idx + 1}`}
                   className="w-full h-64 md:h-72 lg:h-80 object-cover"
                 />
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/30 opacity-0 hover:opacity-100 transition-opacity"></div>
+                {/* Optional White Overlay on Hover */}
+                <div className="absolute inset-0 bg-white/20 opacity-0 hover:opacity-20 transition-opacity"></div>
               </motion.div>
             );
           })}
