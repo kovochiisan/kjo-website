@@ -11,10 +11,10 @@ A responsive company website frontend developed during an IT internship, designe
 
 ## Features
 
-- Responsive navigation, gradient hero, animated gallery of eight portfolio samples, service cards, About section and contact section.
+- Responsive navigation, gradient hero, animated gallery of eight portfolio samples with a modal image viewer, searchable service cards, About section and contact section.
 - React 19, Vite 7, JavaScript, Tailwind CSS 4, Framer Motion 12 and React Icons.
 - Keyboard-friendly navigation, focus indicators, active section state, reduced-motion support, lazy-loaded gallery images and social sharing metadata.
-- Local inquiry draft preparation with copy and a link to the existing Facebook page. No email delivery, database, quotation backend, analytics or form-submission service is configured.
+- Service-specific quotation draft preparation (quantity, specifications, artwork status, preferred deadline and project details), copy and a link to the existing Facebook page. No email delivery, pricing engine, database, quotation backend, analytics or form-submission service is configured.
 
 ## Prototype status
 
@@ -30,6 +30,7 @@ npm run dev
 ```
 
 ```bash
+npm test
 npm run lint
 npm run build
 npm run preview
@@ -47,4 +48,10 @@ npm run preview
 
 Review navigation, mobile layout, keyboard operation, reduced-motion settings, inquiry draft and copy flow, and production build before publishing. Images are lazy-loaded where appropriate; original JPEG assets are unchanged. Use visual review and measured performance before selecting compression settings or replacing images.
 
-A future commercial rollout could include a verified email endpoint, quotation requests, an expanded service catalog and a content management system. These are not implemented in this frontend prototype.
+## Gallery and quotation workflow
+
+Select any of the eight existing photographs to view it at a larger size. Previous/next buttons and arrow keys navigate the viewer; Escape closes it. Image descriptions remain generic until the actual sample details are verified.
+
+The eight existing services are organized into Printing, Signage & Events, and Design & Branding. Search and category filters narrow the service list. Request Quote on a service card preselects it in the quotation form. The form builds a copyable text request; it does not calculate prices or deliver messages. Visitors may open the existing Facebook page to send the request manually. Service descriptions and input suggestions are inquiry prompts, not confirmed availability, prices or production specifications.
+
+Service definitions are in `src/data/services.js`; validation and draft formatting are in `src/lib/quotation.js`. `npm test` runs the included unit tests. A verified email endpoint, business-confirmed catalog details, pricing, submission management and CMS remain future production requirements.

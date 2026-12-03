@@ -1,29 +1,43 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { services } from "../data/services.js";
+import { quotationErrors, buildQuotation } from "../lib/quotation.js";
 import { motion } from "framer-motion";
 import { HiLocationMarker } from "react-icons/hi";
 import logo from "../assets/Logo.jpg";
 
-export default function Contact() {
+export default function Contact({ service, onServiceChange }) {
   const [draft, setDraft] = useState("");
+  const [draftService, setDraftService] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
+    quantity: "",
+    specifications: "",
+    artwork: "",
+    deadline: "",
   });
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData(previous => ({ ...previous, [name]: value }));
+    setDraft("");
+    setCopyStatus("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setCopyStatus("Please complete all fields.");
+    const data = { ...formData, service };
+    const errors = quotationErrors(data);
+    if (Object.keys(errors).length) {
+      setDraft("");
+      setCopyStatus(Object.values(errors).join(" "));
       return;
     }
-    setDraft(["Name: " + formData.name.trim(), "Email: " + formData.email.trim(), "", formData.message.trim()].join("\n"));
-    setCopyStatus("Draft ready. Nothing has been sent.");
+    setDraft(buildQuotation(data));
+    setDraftService(service);
+    setCopyStatus("Quotation draft ready. Nothing has been sent.");
   };
 
   const copyDraft = async () => {
@@ -94,11 +108,12 @@ export default function Contact() {
             </div>
 
             {/* Form */}
+            <h3 className="text-2xl font-bold text-gray-800">Request a Quotation</h3>
             <motion.form
               onSubmit={handleSubmit}
               className="flex flex-col gap-4 mt-2 h-full"
             >
-              <p className="text-sm text-gray-600">Prepare an inquiry draft locally. This prototype does not send messages or store submissions.</p>
+              <p className="text-sm text-gray-600">Prepare your project requirements locally. This prototype does not send messages, store submissions or calculate prices.</p>
               <motion.input
                 aria-label="Your name"
                 autoComplete="name"
@@ -123,12 +138,37 @@ export default function Contact() {
                 onChange={handleChange}
                 className="border-b-2 border-gray-400 bg-transparent px-4 py-2 focus:outline-none focus:border-blue-600 transition placeholder-gray-500"
               />
+              <label className="flex flex-col gap-1 text-sm font-medium text-gray-700" htmlFor="quote-service">Service <span className="sr-only">(required)</span>
+                <select id="quote-service" required value={service} onChange={event => { onServiceChange(event.target.value); setDraft(""); setCopyStatus(""); }} className="rounded-lg border border-gray-300 bg-white px-3 py-2">
+                  <option value="">Select a service</option>
+                  {services.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+                  <option value="other">Other / Not sure</option>
+                </select>
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">Quantity (optional)
+                  <input type="number" name="quantity" min="1" max="10000000" step="1" value={formData.quantity} onChange={handleChange} placeholder="e.g. 100" className="min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2" />
+                </label>
+                <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">Preferred deadline (optional)
+                  <input type="date" name="deadline" value={formData.deadline} onChange={handleChange} className="min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2" />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">Specifications (optional)
+                <input name="specifications" value={formData.specifications} maxLength={500} onChange={handleChange} placeholder="Size, material, finishing" className="rounded-lg border border-gray-300 bg-white px-3 py-2" />
+                <span className="text-xs font-normal text-gray-500">{services.find(item => item.id === service)?.prompt ?? "Describe the dimensions, materials or options you need."}</span>
+              </label>
+              <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">Artwork status (optional)
+                <select name="artwork" value={formData.artwork} onChange={handleChange} className="rounded-lg border border-gray-300 bg-white px-3 py-2">
+                  <option value="">Not specified</option>
+                  <option>Ready to print</option><option>Needs revisions</option><option>Need design assistance</option><option>Not applicable</option>
+                </select>
+              </label>
               <motion.textarea
-                aria-label="Your message"
+                aria-label="Project details"
                 required
                 maxLength={3000}
                 name="message"
-                placeholder="Your Message"
+                placeholder="Describe your project requirements"
                 rows="6"
                 value={formData.message}
                 onChange={handleChange}
@@ -138,11 +178,11 @@ export default function Contact() {
                 type="submit"
                 className="bg-blue-600 text-white font-semibold rounded-lg px-6 py-2 hover:bg-blue-700 transition transform hover:scale-105 mt-auto"
               >
-                Prepare Inquiry
+                Prepare Quotation Request
               </motion.button>
             </motion.form>
-            <p role="status" className="text-sm text-gray-700">{copyStatus}</p>
-            {draft && (
+            <p role="status" className="text-sm text-gray-700">{draft && draftService !== service ? "Service changed. Prepare a new request." : copyStatus}</p>
+            {draft && draftService === service && (
               <div className="flex flex-col gap-3">
                 <textarea aria-label="Prepared inquiry draft" readOnly value={draft} rows={5} className="w-full rounded border border-gray-400 p-3 text-sm" />
                 <button type="button" onClick={copyDraft} className="rounded bg-blue-600 px-4 py-2 text-white">Copy Inquiry</button>

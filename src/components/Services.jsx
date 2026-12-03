@@ -1,4 +1,5 @@
-import React, { useRef } from "react";
+import { useRef, useState } from "react";
+import { groups, filterServices } from "../data/services.js";
 import {
   motion,
   useMotionTemplate,
@@ -9,17 +10,10 @@ import {
 const ROTATION_RANGE = 32.5;
 const HALF_ROTATION_RANGE = ROTATION_RANGE / 2;
 
-export default function Services() {
-  const services = [
-    "Digital & Offset Printing",
-    "Business Cards, Flyers, Posters",
-    "Signages & Advertising Materials",
-    "Custom Print Solutions",
-    "Graphic Design Support",
-    "Branding & Marketing Consultation",
-    "Packaging & Product Labels",
-    "Event & Promotional Materials",
-  ];
+export default function Services({ onQuote }) {
+  const [group, setGroup] = useState("all");
+  const [query, setQuery] = useState("");
+  const results = filterServices(group, query);
 
   return (
     <section
@@ -38,10 +32,19 @@ export default function Services() {
           Our Services
         </motion.h2>
 
+        <p className="text-gray-600 mb-6 -mt-6">Explore our service categories and prepare a quotation request. Final specifications and pricing require confirmation from KJO.</p>
+        <div className="flex flex-wrap justify-center gap-2 mb-5">
+          {groups.map(item => <button key={item.id} type="button" onClick={() => setGroup(item.id)} aria-pressed={group === item.id} className={`rounded-full px-4 py-2 border font-medium text-sm ${group === item.id ? "bg-indigo-600 text-white border-indigo-600" : "bg-white text-gray-700 border-gray-300 hover:border-indigo-500"}`}>{item.label}</button>)}
+        </div>
+        <div className="flex items-center justify-center gap-3 mb-5 flex-wrap">
+          <input type="search" aria-label="Search services" placeholder="Search printing, signage, design…" value={query} onChange={event => setQuery(event.target.value)} className="w-full max-w-md rounded-lg border border-gray-300 bg-white px-4 py-3" />
+          <p role="status" className="text-sm text-gray-600">{results.length} {results.length === 1 ? "service" : "services"}</p>
+        </div>
+        {results.length === 0 && <p className="text-gray-700 py-8">No matching services. <button type="button" className="text-indigo-700 underline" onClick={() => { setQuery(""); setGroup("all"); }}>Clear filters</button></p>}
         {/* Services Grid with Tilt */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 place-items-center">
-          {services.map((service, idx) => (
-            <TiltCard key={idx} title={service} />
+          {results.map(service => (
+            <TiltCard key={service.id} service={service} onQuote={onQuote} />
           ))}
         </div>
       </div>
@@ -50,7 +53,7 @@ export default function Services() {
 }
 
 // TiltCard strictly following your Example
-const TiltCard = ({ title }) => {
+const TiltCard = ({ service, onQuote }) => {
   const ref = useRef(null);
 
   const x = useMotionValue(0);
@@ -92,14 +95,14 @@ const TiltCard = ({ title }) => {
         transformStyle: "preserve-3d",
         transform,
       }}
-      className="relative h-80 w-full max-w-64 rounded-xl bg-gradient-to-br from-indigo-300 to-violet-300"
+      className="relative min-h-80 h-full w-full max-w-64 rounded-xl bg-gradient-to-br from-indigo-300 to-violet-300"
     >
       <div
         style={{
           transform: "translateZ(50px)",
           transformStyle: "preserve-3d",
         }}
-        className="absolute inset-4 grid place-content-center rounded-xl bg-white shadow-lg p-4"
+        className="relative m-4 flex min-h-72 flex-col justify-center rounded-xl bg-white shadow-lg p-4"
       >
         <p
           style={{
@@ -107,7 +110,7 @@ const TiltCard = ({ title }) => {
           }}
           className="text-center text-lg font-semibold"
         >
-          {title}
+          {service.title}
         </p>
         <p
           style={{
@@ -115,8 +118,9 @@ const TiltCard = ({ title }) => {
           }}
           className="text-center text-sm text-gray-600 mt-2"
         >
-          {`We provide top-quality ${title.toLowerCase()} tailored to your needs.`}
+          {service.description}
         </p>
+        <button type="button" onClick={() => onQuote(service.id)} className="mt-5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700" style={{ transform: "translateZ(20px)" }}>Request Quote</button>
       </div>
     </motion.div>
   );

@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 
-export default function Header() {
+export default function Header({ onQuote }) {
   // Motion value for scroll
   const scrollY = useMotionValue(0);
 
@@ -59,6 +59,7 @@ export default function Header() {
         >
           Visit Our Facebook Page
         </motion.a>
+        <motion.button type="button" onClick={() => onQuote()} className="inline-block ml-0 sm:ml-3 mt-3 border border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white/15 transition" style={{ y: buttonY }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.5 }}>Request a Quotation</motion.button>
       </div>
 
       {/* Decorative Wavy Divider with Parallax */}
