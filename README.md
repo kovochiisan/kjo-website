@@ -46,7 +46,7 @@ npm run preview
 
 ## Maintenance
 
-Review navigation, mobile layout, keyboard operation, reduced-motion settings, inquiry draft and copy flow, and production build before publishing. Images are lazy-loaded where appropriate; original JPEG assets are unchanged. Use visual review and measured performance before selecting compression settings or replacing images.
+Review navigation, mobile layout, keyboard operation, reduced-motion settings, inquiry draft and copy flow, and production build before publishing. Original JPEG assets are unchanged. Responsive WebP delivery on Vercel uses a small set of allowed widths and a JPEG fallback; off Vercel, the original files are used. The gallery's full-size image is not requested until the viewer is first opened.
 
 ## Gallery and quotation workflow
 
@@ -63,3 +63,9 @@ The existing KJO logo is preserved. Approximate logo-derived colors are lime #95
 ## Motion design
 
 The original KJO brand overhaul layout, photographs and quotation flow are preserved. The motion helpers in `src/lib/motion.js` provide 0.55–0.7 second ease-out entrances, small stagger delays, and one-time viewport reveals. Hero photographs and the About photograph have limited scroll-linked movement on fine-pointer screens wider than 860px; touch devices and reduced-motion users receive a static presentation. The active navigation indicator and service grid use layout animations. The native gallery dialog fades in and out where discrete CSS transitions are supported, and remains functional on older browsers. Focused controls remain visible during reveal effects. Reduced-motion preferences suppress motion through media-query subscriptions and CSS. Verify scroll navigation, mobile layouts, keyboard focus, category filters, gallery controls, and the inquiry form in a browser before merging.
+
+## Phase 5 — Performance and SEO
+
+Responsive image delivery uses the native Vercel image optimization endpoint with a local `/assets/` allowlist, one quality (75), WebP output and five candidate widths. Hero images are prioritized appropriately, while the gallery and about imagery retain lazy loading. Vercel image transformations, requests and transfers can count toward usage or charges under the hosting plan. Set `VITE_IMAGE_OPTIMIZATION=false` in the Vercel project environment and redeploy to disable the optimizer; originals remain available. On a custom domain, set `VITE_IMAGE_OPTIMIZATION=true` to enable it. See https://vercel.com/docs/image-optimization for details.
+
+The satellite map still loads directly as requested; third-party map resources can contribute to initial loading time. The revised local font stack does not download webfonts. Added a sitemap, robots.txt, a custom branded 600 × 315 PNG social preview and complete social metadata, a named web app manifest and a GitHub Actions workflow running unit tests, lint and production build on pull requests and main pushes. Responsive adjustments address narrow tablets and small form controls. Validate actual optimized responses, browser layout, and Lighthouse metrics on the deployed preview; no measured speed improvements are claimed.

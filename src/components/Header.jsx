@@ -1,3 +1,4 @@
+import ResponsiveImage from "./ResponsiveImage";
 import { useMotionPreferences, entrance, press } from "../lib/motion.js";
 import { useRef } from "react";
 import { motion as Motion, useScroll, useTransform } from "framer-motion";
@@ -25,8 +26,8 @@ export default function Header({ onQuote }) {
           <Motion.div className="hero-caption motion-reveal" {...entrance(reduced, .38, 10)}><span className="color-stripe" aria-hidden="true"><i/><i/><i/></span><span>PRINT. DESIGN. ADVERTISE.</span></Motion.div>
         </div>
         <Motion.div className="hero-media motion-reveal" {...entrance(reduced, .16, 20)}>
-          <Motion.div className="hero-primary" style={{ y: parallax ? primaryY : 0 }}><img src={printSample} alt="Green and white printed polo shirt from the KJO portfolio" width="896" height="1200" fetchPriority="high" /></Motion.div>
-          <Motion.div className="hero-secondary" style={{ y: parallax ? secondaryY : 0 }}><img src={toteSample} alt="Custom printed canvas tote bag from the KJO portfolio" width="896" height="1200" decoding="async" /></Motion.div>
+          <Motion.div className="hero-primary" style={{ y: parallax ? primaryY : 0 }}><ResponsiveImage src={printSample} widths={[320,640,960]} sizes="(max-width:480px) 55vw, (max-width:860px) 50vw, 27vw" alt="Green and white printed polo shirt from the KJO portfolio" width="896" height="1200" fetchPriority="high" decoding="async" /></Motion.div>
+          <Motion.div className="hero-secondary" style={{ y: parallax ? secondaryY : 0 }}><ResponsiveImage src={toteSample} widths={[320,640]} sizes="(max-width:480px) 36vw, (max-width:860px) 35vw, 18vw" alt="Custom printed canvas tote bag from the KJO portfolio" width="896" height="1200" decoding="async" /></Motion.div>
           <span className="hero-media-label"><span>01 / 02</span> SELECTED PRINT WORK</span>
         </Motion.div>
       </div>
