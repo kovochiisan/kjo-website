@@ -5,14 +5,13 @@ import { FiArrowUpRight, FiCopy, FiMapPin } from "react-icons/fi";
 import { services } from "../data/services.js";
 import { quotationErrors, buildQuotation } from "../lib/quotation.js";
 const facebook="https://www.facebook.com/kjoprintsandadvertisingsolutions";
-const map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d383.92308241900663!2d123.91295931486195!3d10.306955102735864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a9996f2cd991bb%3A0x2ad66f0100994937!2sKJO%20PRINTS%20AND%20ADVERTISING%20SOLUTIONS!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph&t=k";
+const map="https://maps.google.com/maps?q=KJO%20PRINTS%20AND%20ADVERTISING%20SOLUTIONS%2C%20Cebu%20City%2C%20Philippines&t=k&z=18&output=embed";
 export default function Contact({service,onServiceChange}) {
   const { reduced } = useMotionPreferences();
   const [data,setData]=useState({name:"",email:"",quantity:"",deadline:"",specifications:"",artwork:"",message:""});
   const [draft,setDraft]=useState("");
   const [draftService,setDraftService]=useState("");
   const [status,setStatus]=useState("");
-  const [mapVisible,setMapVisible]=useState(false);
   const visibleDraft=draft && draftService===service;
   const selected=services.find(s=>s.id===service);
   function change(e){ const {name,value}=e.target;setData(prev=>({...prev,[name]:value}));setDraft("");setStatus("");}
@@ -35,7 +34,7 @@ export default function Contact({service,onServiceChange}) {
           <p>Share your requirements, preferred materials and timeline. Prepare a quotation request to discuss with KJO.</p>
           <ol className="contact-steps"><li><span>01</span> Tell us what you need</li><li><span>02</span> Prepare your request</li><li><span>03</span> Contact KJO via Facebook</li></ol>
           <a className="button button-lime" href={facebook} target="_blank" rel="noopener noreferrer">KJO on Facebook <FiArrowUpRight aria-hidden="true"/></a>
-          <div className="location-block"><p><FiMapPin aria-hidden="true"/> Cebu City, Philippines</p>{mapVisible?<iframe title="KJO location map from original website" src={map} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>:<button type="button" className="map-toggle" onClick={()=>setMapVisible(true)}>Load Google Maps ↗</button>}<small>Location and contact details should be confirmed with the business.</small></div>
+          <div className="location-block"><p><FiMapPin aria-hidden="true"/> Cebu City, Philippines</p><iframe title="KJO location — Google Maps satellite view" src={map} loading="eager" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><small>Location and contact details should be confirmed with the business.</small></div>
         </Motion.div>
         <Motion.div className="quote-panel motion-reveal" {...reveal(reduced, .08, 14)}>
           <h3>Request a quotation</h3>

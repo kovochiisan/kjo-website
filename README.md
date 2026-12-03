@@ -18,7 +18,7 @@ A responsive company website frontend developed during an IT internship, designe
 
 ## Prototype status
 
-This is a portfolio frontend prototype, not a confirmed official business website. The phone, email and street address previously in the demo were not verified and are not presented as actionable contacts. The existing Facebook link and click-to-load map embed are retained from the project; business contact information and permission to use the site commercially must be confirmed before production use. The inquiry form keeps its draft in browser memory only and never reports a successful delivery.
+This is a portfolio frontend prototype, not a confirmed official business website. The phone, email and street address previously in the demo were not verified and are not presented as actionable contacts. The existing Facebook link and automatically loaded satellite map for KJO are included; business contact information and permission to use the site commercially must be confirmed before production use. The inquiry form keeps its draft in browser memory only and never reports a successful delivery.
 
 ## Local development
 
