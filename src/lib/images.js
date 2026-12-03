@@ -10,7 +10,7 @@ export function responsiveSrcSet(source, candidates) {
     return url === source ? "" : url + " " + width + "w";
   }).filter(Boolean).join(", ");
 }
-export function useVercelDelivery(hostname, setting) {
+export function shouldUseVercelDelivery(hostname, setting) {
   // Off on local and non-Vercel hosts unless explicitly enabled.
   if (setting === "false") return false;
   return setting === "true" || /(?:^|\.)vercel\.app$/i.test(hostname);
