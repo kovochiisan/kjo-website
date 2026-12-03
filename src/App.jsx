@@ -1,4 +1,4 @@
-import React from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Header from "./components/Header";
 import Portfolio from "./components/Portfolio";
@@ -9,15 +9,19 @@ import Footer from "./components/Footer";
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <div className="App">
       <Navbar /> 
+      <main id="main-content">
       <Header />
       <Portfolio />
       <Services />
       <About />
       <Contact />
+      </main>
       <Footer />
     </div>
+    </MotionConfig>
   );
 }
 

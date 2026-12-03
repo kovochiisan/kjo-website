@@ -16,7 +16,8 @@ export default function Portfolio() {
 
   React.useEffect(() => {
     const handleScroll = () => scrollY.set(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [scrollY]);
 
@@ -39,32 +40,29 @@ export default function Portfolio() {
 
         {/* Portfolio Grid */}
         <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {images.map((img, idx) => {
-            const imageY = useTransform(scrollY, [0, 500], [0, -20 - idx * 5]);
-
-            return (
-              <motion.div
-                key={idx}
-                className="relative overflow-hidden rounded-2xl cursor-pointer shadow-lg hover:shadow-2xl"
-                initial={{ scale: 0.8, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                whileHover={{ scale: 1.05 }}
-                style={{ y: imageY }}
-              >
-                <img
-                  src={img}
-                  alt={`Portfolio ${idx + 1}`}
-                  className="w-full h-64 md:h-72 lg:h-80 object-cover"
-                />
-                {/* Optional White Overlay on Hover */}
-                <div className="absolute inset-0 bg-white/20 opacity-0 hover:opacity-20 transition-opacity"></div>
-              </motion.div>
-            );
-          })}
+          {images.map((img, idx) => (
+            <PortfolioImage key={img} img={img} index={idx} scrollY={scrollY} />
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function PortfolioImage({ img, index, scrollY }) {
+  const imageY = useTransform(scrollY, [0, 500], [0, -20 - index * 5]);
+  return (
+    <motion.div
+      className="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl"
+      initial={{ scale: 0.8, opacity: 0 }}
+      whileInView={{ scale: 1, opacity: 1 }}
+      viewport={{ once: false, amount: 0.3 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileHover={{ scale: 1.05 }}
+      style={{ y: imageY }}
+    >
+      <img src={img} alt={`KJO printing and advertising portfolio sample ${index + 1}`} loading="lazy" decoding="async" className="w-full h-64 md:h-72 lg:h-80 object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 bg-white/20 opacity-0 hover:opacity-20 transition-opacity pointer-events-none" />
+    </motion.div>
   );
 }
