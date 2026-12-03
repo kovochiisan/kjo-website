@@ -1,26 +1,34 @@
+import { useMotionPreferences, entrance, press } from "../lib/motion.js";
+import { useRef } from "react";
+import { motion as Motion, useScroll, useTransform } from "framer-motion";
 import { FiArrowUpRight, FiArrowDownRight } from "react-icons/fi";
 import printSample from "../assets/4.jpg";
 import toteSample from "../assets/1.jpg";
 
 export default function Header({ onQuote }) {
+  const ref = useRef(null);
+  const { reduced, parallax } = useMotionPreferences();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const primaryY = useTransform(scrollYProgress, [0, 1], [0, -26]);
+  const secondaryY = useTransform(scrollYProgress, [0, 1], [0, 22]);
   return (
-    <section id="home" className="hero">
+    <section ref={ref} id="home" className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="brand-dot" /> PRINTING &amp; ADVERTISING / CEBU CITY</p>
-          <h1>Make your<br className="wide-break" /> brand <span>stand out.</span></h1>
-          <p className="hero-description">From everyday print materials to custom promotional pieces, KJO Prints &amp; Advertising Solutions helps bring your ideas into the real world.</p>
-          <div className="actions">
-            <button type="button" className="button button-lime" onClick={() => onQuote()}>Request a quotation <FiArrowUpRight aria-hidden="true" /></button>
-            <a className="button button-outline" href="#portfolio">Explore our work <FiArrowDownRight aria-hidden="true" /></a>
-          </div>
-          <div className="hero-caption"><span className="color-stripe" aria-hidden="true"><i/><i/><i/></span><span>PRINT. DESIGN. ADVERTISE.</span></div>
+          <Motion.p className="eyebrow motion-reveal" {...entrance(reduced, .06, 12)}><span className="brand-dot" /> PRINTING &amp; ADVERTISING / CEBU CITY</Motion.p>
+          <Motion.h1 className="motion-reveal" {...entrance(reduced, .14, 24)}>Make your<br className="wide-break" /> brand <span>stand out.</span></Motion.h1>
+          <Motion.p className="hero-description motion-reveal" {...entrance(reduced, .22, 18)}>From everyday print materials to custom promotional pieces, KJO Prints &amp; Advertising Solutions helps bring your ideas into the real world.</Motion.p>
+          <Motion.div className="actions motion-reveal" {...entrance(reduced, .30, 14)}>
+            <Motion.button {...press(reduced)} type="button" className="button button-lime" onClick={() => onQuote()}>Request a quotation <FiArrowUpRight aria-hidden="true" /></Motion.button>
+            <Motion.a {...press(reduced)} className="button button-outline" href="#portfolio">Explore our work <FiArrowDownRight aria-hidden="true" /></Motion.a>
+          </Motion.div>
+          <Motion.div className="hero-caption motion-reveal" {...entrance(reduced, .38, 10)}><span className="color-stripe" aria-hidden="true"><i/><i/><i/></span><span>PRINT. DESIGN. ADVERTISE.</span></Motion.div>
         </div>
-        <div className="hero-media">
-          <div className="hero-primary"><img src={printSample} alt="Green and white printed polo shirt from the KJO portfolio" width="896" height="1200" fetchPriority="high" /></div>
-          <div className="hero-secondary"><img src={toteSample} alt="Custom printed canvas tote bag from the KJO portfolio" width="896" height="1200" decoding="async" /></div>
+        <Motion.div className="hero-media motion-reveal" {...entrance(reduced, .16, 20)}>
+          <Motion.div className="hero-primary" style={{ y: parallax ? primaryY : 0 }}><img src={printSample} alt="Green and white printed polo shirt from the KJO portfolio" width="896" height="1200" fetchPriority="high" /></Motion.div>
+          <Motion.div className="hero-secondary" style={{ y: parallax ? secondaryY : 0 }}><img src={toteSample} alt="Custom printed canvas tote bag from the KJO portfolio" width="896" height="1200" decoding="async" /></Motion.div>
           <span className="hero-media-label"><span>01 / 02</span> SELECTED PRINT WORK</span>
-        </div>
+        </Motion.div>
       </div>
       <div className="wrap hero-bottom"><span>PRINT &amp; ADVERTISING SOLUTIONS</span><a href="#services">Discover our services <FiArrowDownRight aria-hidden="true" /></a></div>
     </section>

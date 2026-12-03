@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Header from "./components/Header";
 import Services from "./components/Services";
@@ -18,7 +19,7 @@ export default function App() {
     document.getElementById("quote-service")?.focus({ preventScroll: true });
   }
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar onQuote={requestQuote} />
       <main id="main-content">
@@ -29,6 +30,6 @@ export default function App() {
         <Contact service={service} onServiceChange={setService} />
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }

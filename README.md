@@ -12,7 +12,7 @@ A responsive company website frontend developed during an IT internship, designe
 ## Features
 
 - Responsive editorial website inspired by KJO's existing lime-green, cyan-blue and gray logo. Includes an image-led hero, searchable service grid, gallery of eight portfolio samples with a modal image viewer, About section and quotation form.
-- React 19, Vite 7, JavaScript, Tailwind CSS 4 and React Icons. Framer Motion remains installed from the earlier prototype; the redesigned pages use lightweight CSS interactions.
+- React 19, Vite 7, JavaScript, Tailwind CSS 4 and React Icons. Framer Motion 12 provides coordinated entrances, viewport reveals, desktop image parallax, animated service reflow and navigation feedback alongside lightweight CSS interactions.
 - Keyboard-friendly navigation, focus indicators, active section state, reduced-motion support, lazy-loaded gallery images and social sharing metadata.
 - Service-specific quotation draft preparation (quantity, specifications, artwork status, preferred deadline and project details), copy and a link to the existing Facebook page. No email delivery, pricing engine, database, quotation backend, analytics or form-submission service is configured.
 
@@ -59,3 +59,7 @@ Service definitions are in `src/data/services.js`; validation and draft formatti
 ## Visual direction
 
 The existing KJO logo is preserved. Approximate logo-derived colors are lime #95c63d and cyan #23a6d2, balanced with charcoal, paper-white surfaces, and a darker cyan for legible text. The design uses the existing product photography and a restrained typographic grid, with no new stock or AI-generated imagery. Service navigation is placed before the gallery to prioritize customer inquiries. The layout uses responsive CSS and accessible native controls. No commercial approval, published prices or actual submission backend is implied.
+
+## Motion design
+
+The original KJO brand overhaul layout, photographs and quotation flow are preserved. The motion helpers in `src/lib/motion.js` provide 0.55–0.7 second ease-out entrances, small stagger delays, and one-time viewport reveals. Hero photographs and the About photograph have limited scroll-linked movement on fine-pointer screens wider than 860px; touch devices and reduced-motion users receive a static presentation. The active navigation indicator and service grid use layout animations. The native gallery dialog fades in and out where discrete CSS transitions are supported, and remains functional on older browsers. Focused controls remain visible during reveal effects. Reduced-motion preferences suppress motion through media-query subscriptions and CSS. Verify scroll navigation, mobile layouts, keyboard focus, category filters, gallery controls, and the inquiry form in a browser before merging.

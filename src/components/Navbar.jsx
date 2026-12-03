@@ -1,3 +1,5 @@
+import { useMotionPreferences, ease, press } from "../lib/motion.js";
+import { motion as Motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import logo from "../assets/Logo.jpg";
@@ -7,6 +9,7 @@ const links = [
 ];
 
 export default function Navbar({ onQuote }) {
+  const { reduced } = useMotionPreferences();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const toggle = useRef(null);
@@ -41,18 +44,18 @@ export default function Navbar({ onQuote }) {
   }, []);
   return (
     <header className="site-header">
-      <div className="wrap nav-inner">
+      <Motion.div className="wrap nav-inner motion-reveal" initial={reduced ? false : { opacity: 0.75 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : 0.45, ease }}>
         <a href="#home" className="brand" aria-label="KJO Prints and Advertising Solutions — Home" onClick={() => setOpen(false)}>
           <span className="brand-mark"><img src={logo} alt="" width="1600" height="1600" /></span>
           <span className="brand-text"><strong>KJO Prints</strong><small>&amp; Advertising Solutions</small></span>
         </a>
         <nav aria-label="Main navigation" className={open ? "nav-links is-open" : "nav-links"} id="site-navigation">
-          {links.map(([id,label]) => <a key={id} href={"#" + id} onClick={() => setOpen(false)} aria-current={active === id ? "location" : undefined}>{label}</a>)}
+          {links.map(([id,label]) => <a key={id} href={"#" + id} onClick={() => setOpen(false)} aria-current={active === id ? "location" : undefined}>{label}{active === id && <Motion.span aria-hidden="true" className="nav-active-line" layoutId={reduced ? undefined : "kjo-nav-active"} transition={{ duration: reduced ? 0 : 0.35, ease }} />}</a>)}
           <button className="button button-dark mobile-quote" type="button" onClick={() => { setOpen(false); onQuote(); }}>Request a quote <FiArrowUpRight aria-hidden="true" /></button>
         </nav>
-        <button className="button button-dark desktop-quote" type="button" onClick={() => onQuote()}>Request a quote <FiArrowUpRight aria-hidden="true" /></button>
+        <Motion.button {...press(reduced)} className="button button-dark desktop-quote" type="button" onClick={() => onQuote()}>Request a quote <FiArrowUpRight aria-hidden="true" /></Motion.button>
         <button ref={toggle} className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(v => !v)}>{open ? <FiX /> : <FiMenu />}</button>
-      </div>
+      </Motion.div>
     </header>
   );
 }
