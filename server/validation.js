@@ -3,10 +3,12 @@ import { services } from "../src/data/services.js";
 export const statuses=["new","reviewing","responded","closed"];
 export const maxUploadBytes=2*1024*1024;
 const string=(value,max)=>typeof value==="string"&&value.length<=max ? value.trim() : null;
+// Reject ASCII control characters explicitly; do not weaken filename checks.
+const hasControl=value=>Array.from(value).some(character=>character.charCodeAt(0)<32);
 const validFile=(file)=>{
   if(!file||typeof file!=="object"||typeof file.base64!=="string"||file.base64.length>Math.ceil(maxUploadBytes/3)*4||!/^[A-Za-z0-9+/]+={0,2}$/.test(file.base64))throw Error("Invalid file.");
   const name=string(file.name,180);
-  if(!name||/[\r\n\\/\x00-\x1f]/.test(name))throw Error("Invalid filename.");
+  if(!name||hasControl(name)||/[\\/]/.test(name))throw Error("Invalid filename.");
   const bytes=Buffer.from(file.base64,"base64");
   if(!bytes.length||bytes.length>maxUploadBytes)throw Error("Artwork is too large.");
   const ext=name.toLowerCase().split(".").pop();
@@ -28,7 +30,7 @@ export function validateSubmission(body,allowUploads){
   if(!Array.isArray(raw)||raw.length>5||(!allowUploads&&raw.length))throw Error("File uploads are disabled or invalid.");
   const files=raw.map(validFile);
   if(files.reduce((sum,file)=>sum+file.bytes.length,0)>maxUploadBytes)throw Error("Total artwork must be 2 MiB or less.");
-  const artwork=Array.isArray(body.artwork)?body.artwork.slice(0,5).map(item=>({name:string(item?.name,180),size:Number(item?.size)})).filter(item=>item.name&&!/[\x00-\x1f]/.test(item.name)&&Number.isFinite(item.size)&&item.size>=0&&item.size<=20*1024*1024):[];
+  const artwork=Array.isArray(body.artwork)?body.artwork.slice(0,5).map(item=>({name:string(item?.name,180),size:Number(item?.size)})).filter(item=>item.name&&!hasControl(item.name)&&Number.isFinite(item.size)&&item.size>=0&&item.size<=20*1024*1024):[];
   return {data,lines,files,text:buildRequest(data,lines,artwork)};
 }
 export function validateContent(id,description){

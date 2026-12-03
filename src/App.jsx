@@ -17,6 +17,10 @@ function Website() {
   useEffect(()=>{let active=true;backend("config").then(value=>{if(active)setConfig(value);}).catch(()=>{});return()=>{active=false;};},[]);
   const [lines,setLines] = useState(() => [blankLine(1)]);
   const nextKey = useRef(2);
+  function addQuoteLine() {
+    const key = nextKey.current++;
+    setLines(previous => previous.length < MAX_LINES ? [...previous, blankLine(key)] : previous);
+  }
   function requestQuote(id = "") {
     if (id) {
       const key = nextKey.current++;
@@ -43,7 +47,7 @@ function Website() {
         <Portfolio />
         <About />
         <FAQ />
-        <Contact lines={lines} setLines={setLines} nextKey={nextKey} config={config} />
+        <Contact lines={lines} setLines={setLines} onAddLine={addQuoteLine} config={config} />
       </main>
       <Footer />
     </MotionConfig>

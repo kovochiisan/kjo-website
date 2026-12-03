@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { createElement, useState } from "react";
 import { responsiveSrcSet, shouldUseVercelDelivery } from "../lib/images.js";
 
 // Native srcset selection; a failed transformation falls back to the original.
@@ -6,9 +6,14 @@ export default function ResponsiveImage({ as: Image = "img", src, widths, sizes,
   const [failedSrc, setFailedSrc] = useState("");
   const optimized = import.meta.env.PROD && shouldUseVercelDelivery(window.location.hostname, import.meta.env.VITE_IMAGE_OPTIMIZATION) && failedSrc !== src;
   const srcSet = optimized ? responsiveSrcSet(src, widths) : "";
-  return <Image {...props} src={src} srcSet={srcSet || undefined} sizes={srcSet ? sizes : undefined}
-    onError={event => {
+  return createElement(Image, {
+    ...props,
+    src,
+    srcSet: srcSet || undefined,
+    sizes: srcSet ? sizes : undefined,
+    onError: event => {
       if (srcSet) setFailedSrc(src);
       onError?.(event);
-    }} />;
+    },
+  });
 }
