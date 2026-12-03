@@ -1,0 +1,12 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { blankLine,requestErrors,buildRequest,artworkManifest,MAX_FILE_BYTES } from "../src/lib/request.js";
+import { services } from "../src/data/services.js";
+import { serviceDetails,faqs } from "../src/data/serviceDetails.js";
+const data={name:"Sample",email:"sample@example.com",message:"Print project",deadline:"2027-01-20"};
+const lines=[{...blankLine(1,"printing"),quantity:"100",specifications:"A4"},{...blankLine(2,"signage"),quantity:"2",specifications:"2 x 3 ft"}];
+test("all services have detail content",()=>{assert.equal(services.length,8);for(const service of services){assert.ok(serviceDetails[service.id].examples.length);assert.ok(serviceDetails[service.id].questions.length);}assert.ok(faqs.length>=5);});
+test("multi-line request retains individual service specifications",()=>{assert.deepEqual(requestErrors(data,lines),{});const result=buildRequest(data,lines);assert.match(result,/Digital & Offset Printing/);assert.match(result,/Quantity: 100/);assert.match(result,/Signages & Advertising Materials/);assert.match(result,/Specifications: 2 x 3 ft/);assert.match(result,/Not a confirmed quotation/);});
+test("rejects empty, oversized, unknown and invalid quantity lines",()=>{assert.ok(requestErrors(data,[]).lines);assert.ok(requestErrors(data,Array(9).fill(lines[0])).lines);assert.ok(requestErrors(data,[blankLine(1,"unknown")]).service0);assert.ok(requestErrors(data,[{...lines[0],quantity:"1.5"}]).quantity0);assert.throws(()=>buildRequest({...data,email:"bad"},lines));});
+test("file manifest accepts metadata only and bounds size, type and count",()=>{const files=[{name:"art.pdf",size:1024,content:"not retained"},{name:"large.png",size:MAX_FILE_BYTES+1},{name:"unsafe.exe",size:100},...Array.from({length:6},(_,i)=>({name:"image"+i+".jpg",size:1}))];const result=artworkManifest(files);assert.equal(result.accepted.length,5);assert.equal(result.rejected.length,4);assert.deepEqual(result.accepted[0],{name:"art.pdf",size:1024});assert.match(buildRequest(data,lines,result.accepted),/filenames only; attach separately/);});
+test("optional fields remain optional and repeated services are valid",()=>{assert.deepEqual(requestErrors(data,[blankLine(1,"printing"),blankLine(2,"printing")]),{});assert.match(buildRequest(data,[blankLine(1,"other")]),/Other \/ Not sure/);});
