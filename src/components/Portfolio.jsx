@@ -1,5 +1,5 @@
-import React from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
+import { FiArrowLeft, FiArrowRight, FiMaximize2, FiX } from "react-icons/fi";
 import img1 from "../assets/1.jpg";
 import img2 from "../assets/2.jpg";
 import img3 from "../assets/3.jpg";
@@ -9,60 +9,40 @@ import img6 from "../assets/6.jpg";
 import img7 from "../assets/7.jpg";
 import img8 from "../assets/8.jpg";
 
+const images = [
+  {src:img1,title:"Custom printed tote bag"},
+  {src:img2,title:"KJO portfolio sample 02"},
+  {src:img3,title:"KJO portfolio sample 03"},
+  {src:img4,title:"Printed polo shirt"},
+  {src:img5,title:"KJO portfolio sample 05"},
+  {src:img6,title:"KJO portfolio sample 06"},
+  {src:img7,title:"KJO portfolio sample 07"},
+  {src:img8,title:"KJO portfolio sample 08"},
+];
 export default function Portfolio() {
-  const images = [img1, img2, img3, img4, img5, img6, img7, img8];
-
-  const scrollY = useMotionValue(0);
-
-  React.useEffect(() => {
-    const handleScroll = () => scrollY.set(window.scrollY);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [scrollY]);
-
+  const [selected,setSelected] = useState(0);
+  const dialog = useRef(null);
+  const opener = useRef(null);
+  function open(index,event) { opener.current=event.currentTarget;setSelected(index);dialog.current?.showModal(); }
+  function move(direction) {setSelected(index => (index+direction+images.length)%images.length);}
   return (
-    <section
-      id="portfolio"
-      className="py-24 bg-white px-4 scroll-mt-24"
-    >
-      <div className="container mx-auto max-w-6xl text-center">
-        {/* Section Title */}
-        <motion.h2
-          className="text-4xl md:text-5xl font-bold mb-12 text-gray-800"
-          initial={{ y: -50, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          Our Portfolio
-        </motion.h2>
-
-        {/* Portfolio Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {images.map((img, idx) => (
-            <PortfolioImage key={img} img={img} index={idx} scrollY={scrollY} />
-          ))}
+    <section id="portfolio" className="section work-section">
+      <div className="wrap">
+        <div className="section-heading"><div><p className="eyebrow"><span className="section-index">02</span> SELECTED WORK</p><h2>Made to be seen.</h2></div><p>Explore KJO's existing portfolio of print and promotional work. Select an image to take a closer look.</p></div>
+        <div className="work-grid">
+          {images.map((item,index) => <button type="button" key={item.src} className="work-item" onClick={event => open(index,event)} aria-label={"View " + item.title}>
+            <div className="work-image"><img src={item.src} alt={item.title} loading="lazy" decoding="async"/><span className="work-expand"><FiMaximize2 aria-hidden="true"/></span></div>
+            <div className="work-caption"><span>{item.title}</span><span>{String(index+1).padStart(2,"0")}</span></div>
+          </button>)}
         </div>
+        <dialog ref={dialog} className="gallery-dialog" aria-labelledby="gallery-title" onClose={() => opener.current?.focus({preventScroll:true})} onClick={event => {if(event.target===event.currentTarget)dialog.current?.close();}} onKeyDown={event => {if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();move(event.key==="ArrowLeft"?-1:1);}}}>
+          <div className="gallery-dialog-inner">
+            <div className="gallery-toolbar"><h3 id="gallery-title">{images[selected].title}</h3><button className="icon-button" type="button" aria-label="Close viewer" onClick={() => dialog.current?.close()}><FiX/></button></div>
+            <img className="gallery-full" src={images[selected].src} alt={images[selected].title}/>
+            <div className="gallery-toolbar"><button className="icon-button" type="button" aria-label="Previous image" onClick={() => move(-1)}><FiArrowLeft/></button><span aria-live="polite">{selected+1} / {images.length}</span><button className="icon-button" type="button" aria-label="Next image" onClick={() => move(1)}><FiArrowRight/></button></div>
+          </div>
+        </dialog>
       </div>
     </section>
-  );
-}
-
-function PortfolioImage({ img, index, scrollY }) {
-  const imageY = useTransform(scrollY, [0, 500], [0, -20 - index * 5]);
-  return (
-    <motion.div
-      className="relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl"
-      initial={{ scale: 0.8, opacity: 0 }}
-      whileInView={{ scale: 1, opacity: 1 }}
-      viewport={{ once: false, amount: 0.3 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ scale: 1.05 }}
-      style={{ y: imageY }}
-    >
-      <img src={img} alt={`KJO printing and advertising portfolio sample ${index + 1}`} loading="lazy" decoding="async" className="w-full h-64 md:h-72 lg:h-80 object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-white/20 opacity-0 hover:opacity-20 transition-opacity pointer-events-none" />
-    </motion.div>
   );
 }

@@ -1,82 +1,28 @@
-import React from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { FiArrowUpRight, FiArrowDownRight } from "react-icons/fi";
+import printSample from "../assets/4.jpg";
+import toteSample from "../assets/1.jpg";
 
-export default function Header() {
-  // Motion value for scroll
-  const scrollY = useMotionValue(0);
-
-  React.useEffect(() => {
-    const handleScroll = () => scrollY.set(window.scrollY);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [scrollY]);
-
-  // Parallax transforms
-  const titleY = useTransform(scrollY, [0, 300], [0, -50]); // moves title up
-  const subtitleY = useTransform(scrollY, [0, 300], [0, -30]); // moves subtitle up slightly
-  const buttonY = useTransform(scrollY, [0, 300], [0, -20]); // moves button up slightly
-  const svgY = useTransform(scrollY, [0, 300], [0, 40]); // wavy divider moves down for depth
-
+export default function Header({ onQuote }) {
   return (
-    <header
-      id="home"
-      className="relative bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 text-white scroll-mt-24 overflow-hidden"
-    >
-      <div className="container mx-auto text-center py-32 px-4 relative z-10">
-        {/* Animated Title with Parallax */}
-        <motion.h1
-          className="text-4xl md:text-6xl font-bold mb-6"
-          style={{ y: titleY }}
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          KJO Prints & Advertising Solutions
-        </motion.h1>
-
-        {/* Animated Subtitle with Parallax */}
-        <motion.p
-          className="text-lg md:text-2xl mb-8"
-          style={{ y: subtitleY }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
-        >
-          Quality Printing & Advertising Services in Cebu City
-        </motion.p>
-
-        {/* Call-to-Action Button with Parallax */}
-        <motion.a
-          href="https://www.facebook.com/kjoprintsandadvertisingsolutions"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition transform hover:scale-105"
-          style={{ y: buttonY }}
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.5, ease: "easeOut" }}
-        >
-          Visit Our Facebook Page
-        </motion.a>
+    <section id="home" className="hero">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="brand-dot" /> PRINTING &amp; ADVERTISING / CEBU CITY</p>
+          <h1>Make your<br className="wide-break" /> brand <span>stand out.</span></h1>
+          <p className="hero-description">From everyday print materials to custom promotional pieces, KJO Prints &amp; Advertising Solutions helps bring your ideas into the real world.</p>
+          <div className="actions">
+            <button type="button" className="button button-lime" onClick={() => onQuote()}>Request a quotation <FiArrowUpRight aria-hidden="true" /></button>
+            <a className="button button-outline" href="#portfolio">Explore our work <FiArrowDownRight aria-hidden="true" /></a>
+          </div>
+          <div className="hero-caption"><span className="color-stripe" aria-hidden="true"><i/><i/><i/></span><span>PRINT. DESIGN. ADVERTISE.</span></div>
+        </div>
+        <div className="hero-media">
+          <div className="hero-primary"><img src={printSample} alt="Green and white printed polo shirt from the KJO portfolio" width="896" height="1200" fetchPriority="high" /></div>
+          <div className="hero-secondary"><img src={toteSample} alt="Custom printed canvas tote bag from the KJO portfolio" width="896" height="1200" decoding="async" /></div>
+          <span className="hero-media-label"><span>01 / 02</span> SELECTED PRINT WORK</span>
+        </div>
       </div>
-
-      {/* Decorative Wavy Divider with Parallax */}
-      <motion.div
-        className="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-0"
-        style={{ y: svgY }}
-      >
-        <svg
-          viewBox="0 0 1440 320"
-          className="w-full h-32"
-          preserveAspectRatio="none"
-        >
-          <path
-            fill="#ffffff"
-            d="M0,160 C360,320 1080,0 1440,160 L1440,320 L0,320 Z"
-          ></path>
-        </svg>
-      </motion.div>
-    </header>
+      <div className="wrap hero-bottom"><span>PRINT &amp; ADVERTISING SOLUTIONS</span><a href="#services">Discover our services <FiArrowDownRight aria-hidden="true" /></a></div>
+    </section>
   );
 }
