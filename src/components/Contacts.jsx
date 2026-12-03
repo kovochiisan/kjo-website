@@ -4,10 +4,10 @@ import { useState } from "react";
 import { createPortal } from "react-dom";
 import { FiArrowUpRight, FiCopy, FiMapPin, FiPlus, FiTrash2, FiFileText, FiPaperclip, FiDownload } from "react-icons/fi";
 import { services } from "../data/services.js";
-import { blankLine, MAX_LINES, artworkManifest, requestErrors, buildRequest } from "../lib/request.js";
+import { MAX_LINES, artworkManifest, requestErrors, buildRequest } from "../lib/request.js";
 const facebook="https://www.facebook.com/kjoprintsandadvertisingsolutions";
 const map="https://maps.google.com/maps?q=KJO%20PRINTS%20AND%20ADVERTISING%20SOLUTIONS%2C%20Cebu%20City%2C%20Philippines&t=k&z=18&output=embed";
-export default function Contact({lines,setLines,nextKey}) {
+export default function Contact({lines,setLines,onAddLine}) {
   const { reduced } = useMotionPreferences();
   const [data,setData]=useState({name:"",email:"",deadline:"",message:""});
   const [artwork,setArtwork]=useState([]);
@@ -19,7 +19,7 @@ export default function Contact({lines,setLines,nextKey}) {
   const visibleDraft=Boolean(draft && draftSignature===signature);
   function change(e){const {name,value}=e.target;setData(prev=>({...prev,[name]:value}));setStatus("");}
   function updateLine(key,name,value){setLines(previous=>previous.map(line=>line.key===key?{...line,[name]:value}:line));setStatus("");}
-  function addLine(){const key=nextKey.current++;setLines(previous=>previous.length<MAX_LINES?[...previous,blankLine(key)]:previous);setStatus("");}
+  function addLine(){onAddLine();setStatus("");}
   function removeLine(key){setLines(previous=>previous.length>1?previous.filter(line=>line.key!==key):previous);setStatus("");}
   function selectFiles(event){
     const {accepted,rejected}=artworkManifest(event.target.files);

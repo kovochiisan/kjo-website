@@ -13,6 +13,10 @@ import Footer from "./components/Footer";
 export default function App() {
   const [lines,setLines] = useState(() => [blankLine(1)]);
   const nextKey = useRef(2);
+  function addQuoteLine() {
+    const key = nextKey.current++;
+    setLines(previous => previous.length < MAX_LINES ? [...previous, blankLine(key)] : previous);
+  }
   function requestQuote(id = "") {
     if (id) {
       const key = nextKey.current++;
@@ -39,7 +43,7 @@ export default function App() {
         <Portfolio />
         <About />
         <FAQ />
-        <Contact lines={lines} setLines={setLines} nextKey={nextKey} />
+        <Contact lines={lines} setLines={setLines} onAddLine={addQuoteLine} />
       </main>
       <Footer />
     </MotionConfig>
