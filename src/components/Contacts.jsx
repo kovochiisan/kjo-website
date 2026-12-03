@@ -1,3 +1,4 @@
+import OnlineRequest from "./OnlineRequest";
 import { useMotionPreferences, reveal, entrance, press } from "../lib/motion.js";
 import { motion as Motion } from "framer-motion";
 import { useState } from "react";
@@ -7,7 +8,7 @@ import { services } from "../data/services.js";
 import { blankLine, MAX_LINES, artworkManifest, requestErrors, buildRequest } from "../lib/request.js";
 const facebook="https://www.facebook.com/kjoprintsandadvertisingsolutions";
 const map="https://maps.google.com/maps?q=KJO%20PRINTS%20AND%20ADVERTISING%20SOLUTIONS%2C%20Cebu%20City%2C%20Philippines&t=k&z=18&output=embed";
-export default function Contact({lines,setLines,nextKey}) {
+export default function Contact({lines,setLines,nextKey,config}) {
   const { reduced } = useMotionPreferences();
   const [data,setData]=useState({name:"",email:"",deadline:"",message:""});
   const [artwork,setArtwork]=useState([]);
@@ -78,13 +79,14 @@ export default function Contact({lines,setLines,nextKey}) {
               {artwork.length>0 && <ul className="artwork-list">{artwork.map((file,index)=><li key={index}><span>{file.name} · {Math.round(file.size/1024)} KB</span><button type="button" className="text-link" onClick={()=>setArtwork(previous=>previous.filter((_,i)=>i!==index))} aria-label={"Remove "+file.name}>Remove</button></li>)}</ul>}
             </div>
             <Motion.button {...press(reduced)} className="button button-dark submit-button" type="submit">Prepare quotation request <FiArrowUpRight aria-hidden="true"/></Motion.button>
-            <p className="form-notice">This frontend prototype prepares a local request only. No message is sent or stored, and no price is calculated.</p>
+            <p className="form-notice">Preparing a request is local and does not send anything. No price is calculated.</p>
           </form>
           <p className="form-status" role="status">{draft && !visibleDraft ? "Request changed. Prepare a new draft." : status}</p>
           {visibleDraft && <Motion.div className="draft-panel motion-reveal" {...entrance(reduced, 0, 12)}>
             <h4>Your quotation request</h4><textarea readOnly aria-label="Prepared quotation request" value={draft} rows={12}/>
             <div className="actions"><button type="button" className="button button-dark" onClick={copy}><FiCopy aria-hidden="true"/> Copy request</button><button type="button" className="button button-outline" onClick={()=>window.print()}><FiFileText aria-hidden="true"/> Print / Save PDF</button><button type="button" className="button button-outline" onClick={downloadText}><FiDownload aria-hidden="true"/> Download text</button><a href={facebook} target="_blank" rel="noopener noreferrer" className="button button-outline">Open Facebook <FiArrowUpRight aria-hidden="true"/></a></div>
-            <p className="form-notice">Use “Save as PDF” in your browser's print dialog. Send the request and actual artwork files separately to KJO.</p>
+            <p className="form-notice">Use “Save as PDF” in your browser's print dialog. Send the request and actual artwork files separately to KJO, or use online submission if enabled.</p>
+            {config?.enabled && <OnlineRequest key={draftSignature} config={config} data={data} lines={lines} artwork={artwork}/>}
           </Motion.div>}
         </Motion.div>
       </div>

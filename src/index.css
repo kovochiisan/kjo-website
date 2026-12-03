@@ -317,3 +317,27 @@ h1,h2,h3 { font-family:"Aptos Display","Segoe UI",system-ui,-apple-system,BlinkM
   .quote-print-sheet header p { font-size:10pt; }
   .quote-print-sheet pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; line-height:1.5; }
 }
+
+/* Optional staff workspace and explicit online submission. */
+.online-request { border-top:1px solid var(--line); padding-top:16px; display:grid; gap:12px; overflow-wrap:anywhere; }
+.online-request .consent-label { flex-direction:row; align-items:flex-start; gap:10px; font-weight:400; }
+.online-request .consent-label input { width:18px; min-height:18px; margin-top:3px; flex-shrink:0; }
+.consent-label a { text-decoration:underline; color:var(--dark-cyan); }
+.online-request button:disabled,.admin-page button:disabled { opacity:.5; cursor:not-allowed; }
+.admin-page { min-height:100vh; padding:48px 0; background:var(--paper); }
+.admin-header,.admin-row,.admin-tabs { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+.admin-header { margin-bottom:24px; }
+.admin-header h1 { font-size:clamp(30px,5vw,52px); font-weight:740; letter-spacing:-.04em; }
+.admin-tabs { justify-content:flex-start; margin:20px 0; }
+.admin-tabs [aria-pressed=true] { background:var(--green); }
+.admin-panel { background:white; border:1px solid var(--line); padding:24px; display:grid; gap:18px; overflow-wrap:anywhere; }
+.admin-panel h2 { font-size:24px; font-weight:700; }
+.admin-panel h3 { font-size:17px; font-weight:700; }
+.admin-login { max-width:440px; }
+.admin-panel label { display:grid; gap:6px; font-size:14px; }
+.admin-panel input,.admin-panel select,.admin-panel textarea { border:1px solid var(--line); padding:10px; border-radius:4px; min-width:0; width:100%; }
+.admin-request,.admin-content { border-top:1px solid var(--line); padding:16px 0; display:grid; gap:10px; }
+.admin-request summary { cursor:pointer; font-weight:600; }
+.admin-request pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:13px; margin:12px 0; }
+.admin-content button { justify-self:start; }
+.admin-status { margin-top:16px; color:var(--dark-cyan); }

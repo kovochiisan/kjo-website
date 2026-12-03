@@ -10,7 +10,7 @@ export const services = [
   { id: "events", title: "Event & Promotional Materials", group: "signage", description: "Discuss materials for an upcoming event or promotion.", prompt: "Event type, date, items, dimensions and quantity" },
 ];
 export const groups = [{ id: "all", label: "All Services" }, { id: "print", label: "Printing" }, { id: "signage", label: "Signage & Events" }, { id: "design", label: "Design & Branding" }];
-export function filterServices(group = "all", query = "") {
+export function filterServices(group = "all", query = "", catalog = services) {
   const needle = query.trim().toLowerCase();
-  return services.filter(s => (group === "all" || s.group === group) && (!needle || [s.title, s.description, s.prompt].some(value => value.toLowerCase().includes(needle))));
+  return catalog.filter(s => (group === "all" || s.group === group) && (!needle || [s.title, s.description, s.prompt].some(value => value.toLowerCase().includes(needle))));
 }
