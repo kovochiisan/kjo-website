@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { blankLine, MAX_LINES } from "./lib/request.js";
+import FAQ from "./components/FAQ";
 import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Header from "./components/Header";
@@ -9,14 +11,23 @@ import Contact from "./components/Contacts";
 import Footer from "./components/Footer";
 
 export default function App() {
-  const [service, setService] = useState("");
+  const [lines,setLines] = useState(() => [blankLine(1)]);
+  const nextKey = useRef(2);
   function requestQuote(id = "") {
-    if (id) setService(id);
+    if (id) {
+      const key = nextKey.current++;
+      setLines(previous => {
+        if (previous.some(line => line.service === id)) return previous;
+        const empty = previous.find(line => !line.service);
+        if (empty) return previous.map(line => line.key === empty.key ? {...line,service:id} : line);
+        return previous.length < MAX_LINES ? [...previous,blankLine(key,id)] : previous;
+      });
+    }
     document.getElementById("contact")?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
-    document.getElementById("quote-service")?.focus({ preventScroll: true });
+    document.getElementById("quote-items-heading")?.focus({ preventScroll: true });
   }
   return (
     <MotionConfig reducedMotion="user">
@@ -27,7 +38,8 @@ export default function App() {
         <Services onQuote={requestQuote} />
         <Portfolio />
         <About />
-        <Contact service={service} onServiceChange={setService} />
+        <FAQ />
+        <Contact lines={lines} setLines={setLines} nextKey={nextKey} />
       </main>
       <Footer />
     </MotionConfig>
