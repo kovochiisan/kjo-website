@@ -73,7 +73,7 @@ export default function Contact({lines,setLines,nextKey,config}) {
             <label>Preferred deadline<input type="date" name="deadline" value={data.deadline} onChange={change}/></label>
             <label>Project details *<textarea name="message" rows={4} required maxLength={3000} value={data.message} onChange={change} placeholder="Tell us about your project"/></label>
             <div className="artwork-box">
-              <h4><FiPaperclip aria-hidden="true"/> Artwork references (optional)</h4><p className="form-notice">Select up to five files, max 20 MB each. Only filenames and sizes are listed. Files are not uploaded or stored; attach them separately when contacting KJO.</p>
+              <h4><FiPaperclip aria-hidden="true"/> Artwork references (optional)</h4><p className="form-notice">Select up to five files, max 20 MB each. This picker lists filenames and sizes only. Attach files separately when contacting KJO, or use the online attachment option if enabled.</p>
               <label className="artwork-picker">Choose or replace reference files<input type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.eps,.svg,.psd,.tif,.tiff" onChange={selectFiles}/></label>
               <p role="status" className="form-notice">{fileStatus}</p>
               {artwork.length>0 && <ul className="artwork-list">{artwork.map((file,index)=><li key={index}><span>{file.name} · {Math.round(file.size/1024)} KB</span><button type="button" className="text-link" onClick={()=>setArtwork(previous=>previous.filter((_,i)=>i!==index))} aria-label={"Remove "+file.name}>Remove</button></li>)}</ul>}

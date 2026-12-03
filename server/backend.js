@@ -1,15 +1,17 @@
 import { randomUUID } from "node:crypto";
 const env=process.env;
 export const ready=()=>Boolean(env.SUPABASE_URL&&env.SUPABASE_SERVICE_ROLE_KEY);
-export const adminReady=()=>Boolean(ready()&&env.SUPABASE_ANON_KEY&&env.KJO_ADMIN_IDS);
-export const live=()=>Boolean(ready()&&env.KJO_SUBMISSIONS_ENABLED==="true"&&env.TURNSTILE_SECRET_KEY&&env.TURNSTILE_SITE_KEY&&env.KJO_PUBLIC_ORIGIN&&env.KJO_PRIVACY_NOTICE_URL);
+export const adminReady=()=>Boolean(ready()&&env.SUPABASE_ANON_KEY&&env.KJO_ADMIN_IDS&&env.KJO_PUBLIC_ORIGIN);
+const httpsUrl=value=>{try{return new URL(value).protocol==="https:";}catch{return false;}};
+export const live=()=>Boolean(ready()&&env.KJO_SUBMISSIONS_ENABLED==="true"&&env.TURNSTILE_SECRET_KEY&&env.TURNSTILE_SITE_KEY&&httpsUrl(env.KJO_PUBLIC_ORIGIN)&&httpsUrl(env.KJO_PRIVACY_NOTICE_URL));
 export const uploads=()=>live()&&env.KJO_UPLOADS_ENABLED==="true";
 const base=()=>env.SUPABASE_URL.replace(/\/$/,"");
 const serviceHeaders=()=>({apikey:env.SUPABASE_SERVICE_ROLE_KEY,Authorization:"Bearer "+env.SUPABASE_SERVICE_ROLE_KEY});
 export async function db(path,options={}){
   const response=await fetch(base()+"/rest/v1/"+path,{...options,headers:{...serviceHeaders(),"Content-Type":"application/json",...options.headers},signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error("Database operation failed.");
-  return response.status===204?null:await response.json();
+  const text=await response.text();
+  return text?JSON.parse(text):null;
 }
 export async function verifyTurnstile(token){
   if(typeof token!=="string"||!token||token.length>2048)return false;

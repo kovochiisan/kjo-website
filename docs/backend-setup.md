@@ -13,3 +13,5 @@ Use a dedicated Supabase project. Do not enable real customer intake without wri
 No cloud accounts, credentials, paid resources or live customer records are created by this repository change. No real provider integration has been tested. Public service description edits are limited to the eight existing services. No payment, automated pricing, order fulfillment or full CMS is included.
 
 References: https://supabase.com/docs/guides/storage/security/access-control ; https://developers.cloudflare.com/turnstile/get-started/server-side-validation/ ; https://vercel.com/docs/functions/limitations .
+
+If a network interruption occurs during submission, a request might already have been stored. Staff should check the inbox before asking the customer to retry; exactly-once submission is not implemented. The dashboard lists 25 requests per page and is not a comprehensive CRM. Admin access tokens are short-lived and are not stored persistently; sign-out clears browser state, not an already issued token at the provider.

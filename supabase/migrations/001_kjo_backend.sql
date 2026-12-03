@@ -16,7 +16,7 @@ create table if not exists public.kjo_content (
 );
 alter table public.kjo_requests enable row level security;
 alter table public.kjo_content enable row level security;
-revoke all on public.kjo_requests, public.kjo_content from anon, authenticated;
+revoke all on public.kjo_requests, public.kjo_content from public, anon, authenticated;
 grant select, insert, update, delete on public.kjo_requests, public.kjo_content to service_role;
 
 -- Atomic global quota guards against unbounded storage and mail consumption.
