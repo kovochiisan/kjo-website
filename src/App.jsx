@@ -1,4 +1,6 @@
-import { useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { backend } from "./lib/backend.js";
+const Admin = lazy(() => import("./components/Admin"));
 import { blankLine, MAX_LINES } from "./lib/request.js";
 import FAQ from "./components/FAQ";
 import { MotionConfig } from "framer-motion";
@@ -10,7 +12,9 @@ import About from "./components/About";
 import Contact from "./components/Contacts";
 import Footer from "./components/Footer";
 
-export default function App() {
+function Website() {
+  const [config,setConfig]=useState(null);
+  useEffect(()=>{let active=true;backend("config").then(value=>{if(active)setConfig(value);}).catch(()=>{});return()=>{active=false;};},[]);
   const [lines,setLines] = useState(() => [blankLine(1)]);
   const nextKey = useRef(2);
   function requestQuote(id = "") {
@@ -35,13 +39,17 @@ export default function App() {
       <Navbar onQuote={requestQuote} />
       <main id="main-content">
         <Header onQuote={requestQuote} />
-        <Services onQuote={requestQuote} />
+        <Services onQuote={requestQuote} descriptions={config?.descriptions} />
         <Portfolio />
         <About />
         <FAQ />
-        <Contact lines={lines} setLines={setLines} nextKey={nextKey} />
+        <Contact lines={lines} setLines={setLines} nextKey={nextKey} config={config} />
       </main>
       <Footer />
     </MotionConfig>
   );
+}
+
+export default function App(){
+  return window.location.pathname.replace(/\/$/,"")==="/admin" ? <Suspense fallback={<p className="wrap">Loading staff workspace…</p>}><Admin/></Suspense> : <Website/>;
 }

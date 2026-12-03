@@ -7,11 +7,12 @@ import { FiArrowUpRight, FiSearch, FiPrinter, FiFileText, FiFlag, FiLayers, FiPe
 import { groups, filterServices, services } from "../data/services.js";
 const icons = { printing: FiPrinter, "marketing-print": FiFileText, signage: FiFlag, custom: FiLayers, design: FiPenTool, branding: FiTarget, packaging: FiPackage, events: FiCalendar };
 
-export default function Services({ onQuote }) {
+export default function Services({ onQuote, descriptions }) {
   const { reduced } = useMotionPreferences();
   const [group, setGroup] = useState("all");
   const [query, setQuery] = useState("");
-  const results = filterServices(group, query);
+  const catalog=services.map(service=>({...service,description:descriptions?.[service.id]||service.description}));
+  const results = filterServices(group, query, catalog);
   const [detail,setDetail] = useState(null);
   const dialog = useRef(null);
   const opener = useRef(null);
@@ -39,7 +40,7 @@ export default function Services({ onQuote }) {
           {results.map((item,index) => {
             const Icon = icons[item.id] || FiLayers;
             return <Motion.article className="service-card motion-reveal" key={item.id} layout={reduced ? false : "position"} {...reveal(reduced, Math.min(index,3)*.055, 14)} transition={{ duration: reduced ? 0 : .55, delay: reduced ? 0 : Math.min(index,3)*.055, ease, layout: { duration: reduced ? 0 : .3, ease, delay: 0 } }}>
-              <div className="service-card-top"><Icon aria-hidden="true" /><span>{String(services.indexOf(item)+1).padStart(2,"0")}</span></div>
+              <div className="service-card-top"><Icon aria-hidden="true" /><span>{String(services.findIndex(service=>service.id===item.id)+1).padStart(2,"0")}</span></div>
               <h3>{item.title}</h3><p>{item.description}</p>
               <div className="service-actions"><button type="button" className="text-link" onClick={event=>openDetail(item,event)}>View details <FiArrowUpRight aria-hidden="true"/></button><button type="button" className="text-link" onClick={() => onQuote(item.id)}>Add to quote <FiArrowUpRight aria-hidden="true"/></button></div>
             </Motion.article>;
