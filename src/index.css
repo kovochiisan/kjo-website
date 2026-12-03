@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+/* Preserve the gradient design; improve keyboard and reduced-motion behavior. */
+:where(a,button,input,textarea):focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+nav :where(a,button):focus-visible { outline-color: #fde047; }
+nav button[aria-current="location"] { text-decoration: underline; text-underline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  main [style*="transform"] { transform: none !important; }
+  main [style*="opacity"] { opacity: 1 !important; }
+}

@@ -7,7 +7,8 @@ export default function Header() {
 
   React.useEffect(() => {
     const handleScroll = () => scrollY.set(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [scrollY]);
 

@@ -62,7 +62,7 @@ const TiltCard = ({ title }) => {
   const transform = useMotionTemplate`rotateX(${xSpring}deg) rotateY(${ySpring}deg)`;
 
   const handleMouseMove = (e) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
 
     const rect = ref.current.getBoundingClientRect();
     const width = rect.width;
@@ -92,7 +92,7 @@ const TiltCard = ({ title }) => {
         transformStyle: "preserve-3d",
         transform,
       }}
-      className="relative h-80 w-64 rounded-xl bg-gradient-to-br from-indigo-300 to-violet-300"
+      className="relative h-80 w-full max-w-64 rounded-xl bg-gradient-to-br from-indigo-300 to-violet-300"
     >
       <div
         style={{

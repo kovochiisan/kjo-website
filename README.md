@@ -1,16 +1,50 @@
-# React + Vite
+# KJO Prints & Advertising Solutions — Website Prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-purple)](https://motion.dev/)
 
-Currently, two official plugins are available:
+A responsive company website frontend developed during an IT internship, designed to showcase KJO's printing and advertising services, portfolio and company information.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[View prototype](https://kjo-website.vercel.app/) · [Developer portfolio](https://kovochiisan.vercel.app/)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Responsive navigation, gradient hero, animated gallery of eight portfolio samples, service cards, About section and contact section.
+- React 19, Vite 7, JavaScript, Tailwind CSS 4, Framer Motion 12 and React Icons.
+- Keyboard-friendly navigation, focus indicators, active section state, reduced-motion support, lazy-loaded gallery images and social sharing metadata.
+- Local inquiry draft preparation with copy and a link to the existing Facebook page. No email delivery, database, quotation backend, analytics or form-submission service is configured.
 
-## Expanding the ESLint configuration
+## Prototype status
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This is a portfolio frontend prototype, not a confirmed official business website. The phone, email and street address previously in the demo were not verified and are not presented as actionable contacts. The existing Facebook link and map embed are retained from the project; business contact information and permission to use the site commercially must be confirmed before production use. The inquiry form keeps its draft in browser memory only and never reports a successful delivery.
+
+## Local development
+
+```bash
+git clone https://github.com/kovochiisan/kjo-website.git
+cd kjo-website
+npm install
+npm run dev
+```
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Structure
+
+- `src/App.jsx`: page composition.
+- `src/components/`: Navbar, Header, Portfolio, Services, About, Contacts and Footer.
+- `src/assets/`: gallery photographs and logo.
+- `src/index.css`: Tailwind and shared accessibility styles.
+- `public/`: favicon and web app assets.
+
+## Maintenance
+
+Review navigation, mobile layout, keyboard operation, reduced-motion settings, inquiry draft and copy flow, and production build before publishing. Images are lazy-loaded where appropriate; original JPEG assets are unchanged. Use visual review and measured performance before selecting compression settings or replacing images.
+
+A future commercial rollout could include a verified email endpoint, quotation requests, an expanded service catalog and a content management system. These are not implemented in this frontend prototype.
