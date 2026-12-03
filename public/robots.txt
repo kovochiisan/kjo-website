@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kjo-website.vercel.app/sitemap.xml

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   color: #192522;
   background: #fff;
   font-synthesis: none;
@@ -246,4 +246,25 @@ h1,h2,h3,h4 { text-wrap:balance; }
   .motion-reveal { opacity:1 !important; transform:none !important; }
   .button:hover svg,.text-link:hover svg { transform:none; }
   .gallery-dialog,.gallery-dialog::backdrop { transition:none; }
+}
+
+/* Phase 5: local font stacks, tablet navigation and narrow-screen form sizing. */
+h1,h2,h3 { font-family:"Aptos Display","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif; }
+:where(.hero-copy,.hero-media,.about-copy,.quote-panel,.contact-copy,.section-heading>*,.field-grid>*) { min-width:0; }
+.quote-panel :where(input,select,textarea) { max-width:100%; }
+@media(min-width:861px) and (max-width:1020px) {
+  .menu-toggle { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--line); border-radius:4px; font-size:22px; }
+  .desktop-quote { display:none; }
+  .nav-links { display:none; position:absolute; top:100%; left:0; right:0; background:white; border-bottom:1px solid var(--line); padding:18px 32px 24px; }
+  .nav-links.is-open { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+  .nav-links a { display:block; padding:10px; }
+  .nav-active-line { width:30px; left:10px; bottom:5px; }
+  .mobile-quote { display:inline-flex; align-self:flex-start; margin-top:8px; }
+}
+@media(max-width:600px) {
+  .quote-panel :where(input,select,textarea),.search-field input { font-size:16px; }
+  .quote-panel .actions .button { flex:1 1 100%; }
+}
+@media(min-width:861px) and (max-width:1020px) and (prefers-reduced-motion:no-preference) {
+  .nav-links.is-open { animation:kjo-menu-in .24s cubic-bezier(.22,1,.36,1) both; }
 }

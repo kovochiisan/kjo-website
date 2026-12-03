@@ -1,3 +1,4 @@
+import ResponsiveImage from "./ResponsiveImage";
 import { useMotionPreferences, ease, press } from "../lib/motion.js";
 import { motion as Motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -46,7 +47,7 @@ export default function Navbar({ onQuote }) {
     <header className="site-header">
       <Motion.div className="wrap nav-inner motion-reveal" initial={reduced ? false : { opacity: 0.75 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : 0.45, ease }}>
         <a href="#home" className="brand" aria-label="KJO Prints and Advertising Solutions — Home" onClick={() => setOpen(false)}>
-          <span className="brand-mark"><img src={logo} alt="" width="1600" height="1600" /></span>
+          <span className="brand-mark"><ResponsiveImage src={logo} widths={[160,320]} sizes="76px" decoding="async" alt="" width="1600" height="1600" /></span>
           <span className="brand-text"><strong>KJO Prints</strong><small>&amp; Advertising Solutions</small></span>
         </a>
         <nav aria-label="Main navigation" className={open ? "nav-links is-open" : "nav-links"} id="site-navigation">
