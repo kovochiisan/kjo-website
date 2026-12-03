@@ -1,146 +1,58 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import logo from "../assets/Logo.jpg";
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const links = [
+  ["home", "Home"], ["services", "Services"], ["portfolio", "Our work"], ["about", "About"], ["contact", "Contact"],
+];
+
+export default function Navbar({ onQuote }) {
+  const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
-  const menuButton = useRef(null);
-  const frame = useRef(0);
-
-  const navLinks = [
-    { label: "Home", id: "home" },
-    { label: "Portfolio", id: "portfolio" },
-    { label: "Services", id: "services" },
-    { label: "About", id: "about" },
-    { label: "Contact", id: "contact" },
-  ];
-
+  const toggle = useRef(null);
   useEffect(() => {
+    let frame = 0;
     const update = () => {
-      frame.current = 0;
-      setScrolled(window.scrollY > 50);
-      const sections = ["home", "portfolio", "services", "about", "contact"];
-      let next = "home";
-      for (const id of sections) {
-        if (document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight * 0.35) next = id;
+      frame = 0;
+      let current = "home";
+      for (const [id] of links) {
+        if (document.getElementById(id)?.getBoundingClientRect().top <= Math.min(180, window.innerHeight * .3)) current = id;
       }
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) next = "contact";
-      setActive(next);
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = "contact";
+      setActive(current);
     };
-    const handleScroll = () => { if (!frame.current) frame.current = requestAnimationFrame(update); };
-    const onEscape = (event) => {
-      if (event.key === "Escape" && menuButton.current?.getAttribute("aria-expanded") === "true") {
-        setIsOpen(false);
-        menuButton.current.focus();
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const close = event => {
+      if (event.key === "Escape" && toggle.current?.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.current.focus();
       }
     };
-    update();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-    document.addEventListener("keydown", onEscape);
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    document.addEventListener("keydown", close);
     return () => {
-      cancelAnimationFrame(frame.current);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-      document.removeEventListener("keydown", onEscape);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      document.removeEventListener("keydown", close);
     };
   }, []);
-
-const scrollToSection = (id) => {
-  const section = document.getElementById(id);
-  if (!section) return;
-
-  setIsOpen(false); // close menu first
-
-  section.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-};
-
-
   return (
-    <motion.nav
-      aria-label="Main navigation"
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 shadow-lg"
-          : "bg-transparent"
-      }`}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
-      <div className="container mx-auto flex items-center justify-between py-4 px-6">
-        {/* Logo */}
-        <button
-          type="button"
-          aria-label="KJO home"
-          className="flex items-center space-x-3 cursor-pointer text-left min-w-0"
-          onClick={() => scrollToSection("home")}
-        >
-          <img src={logo} alt="KJO Logo" className="h-10 w-10 rounded-full" />
-          <span className="text-sm sm:text-xl md:text-2xl font-bold text-white">
-            KJO Prints and Advertising Solutions
-          </span>
-        </button>
-
-        {/* Desktop Links */}
-        <ul className="hidden lg:flex space-x-6 text-white font-medium">
-          {navLinks.map((link) => (
-            <li key={link.id}>
-              <button
-                type="button"
-                aria-current={active === link.id ? "location" : undefined}
-                onClick={() => scrollToSection(link.id)}
-                className="hover:text-yellow-300 transition-colors"
-              >
-                {link.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mobile Hamburger */}
-        <button
-          ref={menuButton}
-          type="button"
-          aria-label={isOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={isOpen}
-          aria-controls={isOpen ? "kjo-mobile-nav" : undefined}
-          className="lg:hidden text-white text-2xl shrink-0"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          ☰
-        </button>
+    <header className="site-header">
+      <div className="wrap nav-inner">
+        <a href="#home" className="brand" aria-label="KJO Prints and Advertising Solutions — Home" onClick={() => setOpen(false)}>
+          <span className="brand-mark"><img src={logo} alt="" width="1600" height="1600" /></span>
+          <span className="brand-text"><strong>KJO Prints</strong><small>&amp; Advertising Solutions</small></span>
+        </a>
+        <nav aria-label="Main navigation" className={open ? "nav-links is-open" : "nav-links"} id="site-navigation">
+          {links.map(([id,label]) => <a key={id} href={"#" + id} onClick={() => setOpen(false)} aria-current={active === id ? "location" : undefined}>{label}</a>)}
+          <button className="button button-dark mobile-quote" type="button" onClick={() => { setOpen(false); onQuote(); }}>Request a quote <FiArrowUpRight aria-hidden="true" /></button>
+        </nav>
+        <button className="button button-dark desktop-quote" type="button" onClick={() => onQuote()}>Request a quote <FiArrowUpRight aria-hidden="true" /></button>
+        <button ref={toggle} className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(v => !v)}>{open ? <FiX /> : <FiMenu />}</button>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="kjo-mobile-nav"
-            className="lg:hidden bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-          >
-            <ul className="flex flex-col px-6 py-4 space-y-3 text-white">
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <button
-                    type="button"
-                aria-current={active === link.id ? "location" : undefined}
-                onClick={() => scrollToSection(link.id)}
-                    className="hover:text-yellow-300 text-left w-full"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 }

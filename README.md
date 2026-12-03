@@ -11,14 +11,14 @@ A responsive company website frontend developed during an IT internship, designe
 
 ## Features
 
-- Responsive navigation, gradient hero, animated gallery of eight portfolio samples with a modal image viewer, searchable service cards, About section and contact section.
-- React 19, Vite 7, JavaScript, Tailwind CSS 4, Framer Motion 12 and React Icons.
+- Responsive editorial website inspired by KJO's existing lime-green, cyan-blue and gray logo. Includes an image-led hero, searchable service grid, gallery of eight portfolio samples with a modal image viewer, About section and quotation form.
+- React 19, Vite 7, JavaScript, Tailwind CSS 4 and React Icons. Framer Motion remains installed from the earlier prototype; the redesigned pages use lightweight CSS interactions.
 - Keyboard-friendly navigation, focus indicators, active section state, reduced-motion support, lazy-loaded gallery images and social sharing metadata.
 - Service-specific quotation draft preparation (quantity, specifications, artwork status, preferred deadline and project details), copy and a link to the existing Facebook page. No email delivery, pricing engine, database, quotation backend, analytics or form-submission service is configured.
 
 ## Prototype status
 
-This is a portfolio frontend prototype, not a confirmed official business website. The phone, email and street address previously in the demo were not verified and are not presented as actionable contacts. The existing Facebook link and map embed are retained from the project; business contact information and permission to use the site commercially must be confirmed before production use. The inquiry form keeps its draft in browser memory only and never reports a successful delivery.
+This is a portfolio frontend prototype, not a confirmed official business website. The phone, email and street address previously in the demo were not verified and are not presented as actionable contacts. The existing Facebook link and click-to-load map embed are retained from the project; business contact information and permission to use the site commercially must be confirmed before production use. The inquiry form keeps its draft in browser memory only and never reports a successful delivery.
 
 ## Local development
 
@@ -50,8 +50,12 @@ Review navigation, mobile layout, keyboard operation, reduced-motion settings, i
 
 ## Gallery and quotation workflow
 
-Select any of the eight existing photographs to view it at a larger size. Previous/next buttons and arrow keys navigate the viewer; Escape closes it. Image descriptions remain generic until the actual sample details are verified.
+Select any of the eight existing photographs to view it at a larger size. Previous/next buttons and arrow keys navigate the viewer; Escape closes it. Two inspected images are labeled as a printed tote and polo shirt; other samples retain generic labels until verified.
 
 The eight existing services are organized into Printing, Signage & Events, and Design & Branding. Search and category filters narrow the service list. Request Quote on a service card preselects it in the quotation form. The form builds a copyable text request; it does not calculate prices or deliver messages. Visitors may open the existing Facebook page to send the request manually. Service descriptions and input suggestions are inquiry prompts, not confirmed availability, prices or production specifications.
 
 Service definitions are in `src/data/services.js`; validation and draft formatting are in `src/lib/quotation.js`. `npm test` runs the included unit tests. A verified email endpoint, business-confirmed catalog details, pricing, submission management and CMS remain future production requirements.
+
+## Visual direction
+
+The existing KJO logo is preserved. Approximate logo-derived colors are lime #95c63d and cyan #23a6d2, balanced with charcoal, paper-white surfaces, and a darker cyan for legible text. The design uses the existing product photography and a restrained typographic grid, with no new stock or AI-generated imagery. Service navigation is placed before the gallery to prioritize customer inquiries. The layout uses responsive CSS and accessible native controls. No commercial approval, published prices or actual submission backend is implied.
